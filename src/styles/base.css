@@ -1,0 +1,180 @@
+/* ============================================
+   BirthdayAI — Base Styles
+   סגנונות גלובליים + קומפוננטות בסיס.
+   מיובא אחרי tokens.css
+   ============================================ */
+
+/* ---------- בסיס ---------- */
+* { box-sizing: border-box; }
+
+html {
+  direction: rtl; /* RTL כברירת מחדל לכל האתר */
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- טיפוגרפיה ---------- */
+h1, h2, h3 { margin: 0 0 var(--space-4); line-height: var(--leading-tight); }
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 400; /* Secular One מגיע במשקל אחד */
+  color: var(--color-text);
+}
+.hero-title .accent { color: var(--color-primary); }
+
+h1 { font-family: var(--font-display); font-size: var(--text-h1); font-weight: 400; }
+h2 { font-family: var(--font-body); font-size: var(--text-h2); font-weight: 700; }
+h3 { font-family: var(--font-body); font-size: var(--text-h3); font-weight: 500; }
+
+.text-soft  { color: var(--color-text-soft); }
+.text-small { font-size: var(--text-small); }
+
+/* ---------- כפתורים ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: var(--radius-pill);
+  border: none;
+  cursor: pointer;
+  min-height: 44px; /* יעד מגע נגיש */
+  transition: transform var(--dur-fast) var(--ease),
+              background var(--dur-fast) var(--ease),
+              box-shadow var(--dur-fast) var(--ease);
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.btn-primary:hover {
+  background: var(--color-primary-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-primary-hover);
+  border: 2px solid var(--color-primary);
+}
+.btn-secondary:hover { background: var(--brand-pink-soft); }
+.dark .btn-secondary:hover { background: var(--color-surface-alt); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-soft);
+}
+.btn-ghost:hover { background: var(--color-surface-alt); color: var(--color-text); }
+
+.btn-danger {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+/* ---------- כרטיסים ---------- */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+  transition: box-shadow var(--dur-base) var(--ease),
+              transform var(--dur-base) var(--ease);
+}
+.card-hover:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+/* ---------- תגיות (Badges) ---------- */
+.badge {
+  display: inline-block;
+  font-size: var(--text-tiny);
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+}
+.badge-pink   { background: var(--brand-pink-soft); color: var(--brand-pink-strong); }
+.badge-orange { background: #FFEACC; color: var(--brand-orange-strong); }
+.dark .badge-pink   { background: #4A1F33; color: #FF9BBE; }
+.dark .badge-orange { background: #45300E; color: var(--color-accent); }
+
+/* ---------- טפסים ---------- */
+.input, .select, .textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  min-height: 44px;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.input::placeholder { color: var(--color-text-muted); }
+.input:focus, .select:focus, .textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--brand-pink-soft);
+}
+.dark .input:focus, .dark .select:focus, .dark .textarea:focus {
+  box-shadow: 0 0 0 3px #4A1F33;
+}
+
+.label {
+  display: block;
+  font-size: var(--text-small);
+  font-weight: 500;
+  margin-bottom: var(--space-2);
+  color: var(--color-text);
+}
+
+/* ---------- קישוטים (העיגולים של הכיוון הנועז) ---------- */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+.blob-orange { background: var(--brand-orange); }
+.blob-pink-soft { background: var(--brand-pink-soft); opacity: 0.5; }
+
+/* ---------- מצבים ריקים ---------- */
+.empty-state {
+  text-align: center;
+  padding: var(--space-8) var(--space-5);
+  color: var(--color-text-soft);
+}
+.empty-state .icon {
+  font-size: 48px;
+  color: var(--color-primary);
+  margin-bottom: var(--space-4);
+}
+
+/* ---------- נגישות ---------- */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

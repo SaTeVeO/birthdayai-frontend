@@ -1,0 +1,111 @@
+/* ============================================
+   BirthdayAI — Design Tokens
+   כיוון: נועז (ורוד לוהט + כתום + קרם)
+   קובץ זה הוא מקור האמת היחיד לצבעים,
+   טיפוגרפיה, ריווח ורדיוסים.
+   ============================================ */
+
+:root {
+  /* ---------- צבעי מותג ---------- */
+  --brand-pink: #FF3D7F;        /* הצבע הראשי - כפתורים, הדגשות */
+  --brand-pink-strong: #D6215F; /* ורוד כהה - טקסט ורוד על רקע בהיר, hover */
+  --brand-pink-soft: #FFD6E4;   /* ורוד רך - רקעים עדינים, tags */
+  --brand-orange: #FFB020;      /* משני - אקצנטים, אייקונים, קישוטים */
+  --brand-orange-strong: #C77E00; /* כתום כהה - טקסט כתום על רקע בהיר */
+  --brand-cream: #FFF6EA;       /* קרם - רקע הדף */
+  --brand-plum: #33101F;        /* סגלגל כהה - טקסט ראשי */
+
+  /* ---------- צבעים סמנטיים (בשימוש הקומפוננטות) ---------- */
+  --color-bg: var(--brand-cream);          /* רקע הדף */
+  --color-surface: #FFFFFF;                /* כרטיסים, מודלים */
+  --color-surface-alt: #FFEEDB;            /* כרטיס משני / hover עדין */
+  --color-text: var(--brand-plum);         /* טקסט ראשי */
+  --color-text-soft: #7A5566;              /* טקסט משני */
+  --color-text-muted: #A8879A;             /* placeholder, כיתובים */
+  --color-primary: var(--brand-pink);      /* פעולה ראשית */
+  --color-primary-hover: var(--brand-pink-strong);
+  --color-on-primary: #FFF6EA;             /* טקסט על כפתור ורוד */
+  --color-accent: var(--brand-orange);
+  --color-border: #F0DCCB;                 /* גבולות עדינים */
+  --color-border-strong: #E3C3AC;
+
+  /* ---------- סטטוסים ---------- */
+  --color-success: #1D9E75;
+  --color-success-bg: #E1F5EE;
+  --color-danger: #E24B4A;
+  --color-danger-bg: #FCEBEB;
+  --color-warning: #BA7517;
+  --color-warning-bg: #FAEEDA;
+
+  /* ---------- טיפוגרפיה ---------- */
+  --font-display: 'Secular One', 'Rubik', sans-serif; /* כותרות גדולות בלבד */
+  --font-body: 'Rubik', sans-serif;                   /* כל השאר */
+
+  --text-hero: clamp(2.2rem, 6vw, 3.5rem);  /* H1 בדף הבית */
+  --text-h1: 2rem;      /* 32px - כותרת דף */
+  --text-h2: 1.5rem;    /* 24px - כותרת סקשן */
+  --text-h3: 1.125rem;  /* 18px - כותרת כרטיס */
+  --text-body: 1rem;    /* 16px - טקסט רגיל */
+  --text-small: 0.875rem; /* 14px - טקסט משני */
+  --text-tiny: 0.75rem;   /* 12px - תגיות, כיתובים */
+
+  --leading-tight: 1.2;   /* כותרות */
+  --leading-normal: 1.6;  /* טקסט רץ */
+
+  /* ---------- ריווח (רשת 4px) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ---------- רדיוסים ---------- */
+  --radius-sm: 8px;     /* אינפוטים */
+  --radius-md: 16px;    /* כרטיסים */
+  --radius-lg: 24px;    /* כרטיסים גדולים, מודלים */
+  --radius-pill: 999px; /* כפתורים ותגיות */
+
+  /* ---------- צל ---------- */
+  --shadow-card: 0 2px 12px rgba(51, 16, 31, 0.06);
+  --shadow-card-hover: 0 6px 24px rgba(51, 16, 31, 0.12);
+  --shadow-pop: 0 12px 40px rgba(51, 16, 31, 0.18);
+
+  /* ---------- אנימציה ---------- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+}
+
+/* ============================================
+   Dark Mode
+   מופעל ע"י class="dark" על תגית <html>
+   (תואם למנגנון ה-Dark Mode הקיים שלך)
+   ============================================ */
+.dark {
+  --color-bg: #1C0A13;              /* שזיף כהה עמוק - לא שחור סתמי */
+  --color-surface: #2A1220;         /* כרטיסים */
+  --color-surface-alt: #3A1A2C;
+  --color-text: #FFF0E4;
+  --color-text-soft: #D9A9BC;
+  --color-text-muted: #9E6E84;
+  --color-primary: #FF5C93;         /* ורוד מעט בהיר יותר לניגודיות */
+  --color-primary-hover: #FF7DA8;
+  --color-on-primary: #33101F;
+  --color-accent: #FFC24D;
+  --color-border: #47233A;
+  --color-border-strong: #5C3049;
+
+  --color-success: #5DCAA5;
+  --color-success-bg: #0F3A2E;
+  --color-danger: #F09595;
+  --color-danger-bg: #4A1A1A;
+  --color-warning: #FAC775;
+  --color-warning-bg: #45300E;
+
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 6px 24px rgba(0, 0, 0, 0.45);
+  --shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
