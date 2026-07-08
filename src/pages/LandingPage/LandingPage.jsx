@@ -23,38 +23,18 @@ function injectStyles() {
       .features-grid   { grid-template-columns: 1fr !important; }
       .how-steps       { flex-direction: column !important; }
       .step-connector  { display: none !important; }
-      .landing-h1      { font-size: 2rem !important; }
       .landing-cta-row { flex-direction: column !important; align-items: stretch !important; }
     }
   `
   document.head.appendChild(s)
 }
 
-// ── Shared styles ───────────────────────────────────────────────
-const primaryBtn = {
-  borderRadius: 'var(--radius-sm)',
-  border: 'none',
-  background: 'var(--color-primary)',
-  color: 'var(--color-surface)',
-  fontWeight: 700,
-  cursor: 'pointer',
-  boxShadow: 'var(--shadow-btn-primary)',
-}
-
-const ghostBtn = {
-  borderRadius: 'var(--radius-sm)',
-  background: 'transparent',
-  color: 'var(--color-text-body)',
-  fontWeight: 600,
-  border: '1.5px solid var(--color-border)',
-  cursor: 'pointer',
-}
-
-const card = {
-  background: 'var(--color-surface)',
-  border: '1px solid var(--color-border-subtle)',
-  borderRadius: 'var(--radius-lg)',
-  boxShadow: 'var(--shadow-card)',
+function accentedHeadline(text) {
+  const words = text.split(' ')
+  if (words.length < 3) return <span className="accent">{text}</span>
+  const body = words.slice(0, -2).join(' ')
+  const accent = words.slice(-2).join(' ')
+  return <>{body} <span className="accent">{accent}</span></>
 }
 
 // ── Component ───────────────────────────────────────────────────
@@ -80,52 +60,56 @@ export default function LandingPage() {
 
       {/* ── HERO ──────────────────────────────────────────────── */}
       <section style={{
+        position: 'relative',
         maxWidth: 920, margin: '0 auto',
         padding: 'var(--space-22) var(--space-8) 56px',
         textAlign: 'center',
       }}>
+        {/* Decorative blobs */}
+        <div className="blob blob-orange" style={{ width: 340, height: 340, top: -80, insetInlineEnd: -100, opacity: 0.18 }} />
+        <div className="blob blob-pink-soft" style={{ width: 200, height: 200, bottom: 20, insetInlineStart: -70, opacity: 0.4 }} />
+
         {/* Badge */}
         <div className="fade-in" style={{
+          position: 'relative', zIndex: 1,
           display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)',
-          padding: '6px 14px', borderRadius: 'var(--radius-full)',
-          background: 'var(--color-secondary)', color: 'var(--color-secondary-text)',
+          padding: '6px 14px', borderRadius: 'var(--radius-pill)',
+          background: 'var(--brand-pink-soft)', color: 'var(--brand-pink-strong)',
           fontSize: 13, fontWeight: 600, marginBottom: 'var(--space-6)',
         }}>
-          <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--color-primary)' }} />
+          <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--color-accent)' }} />
           {t('landing.badge')}
         </div>
 
-        <h1 className="landing-h1 fade-in d1" style={{
-          fontSize: 'var(--font-size-hero)',
-          lineHeight: 1.1,
-          fontWeight: 'var(--font-weight-hero)',
-          letterSpacing: 'var(--letter-spacing-hero)',
+        <h1 className="hero-title fade-in d1" style={{
+          position: 'relative', zIndex: 1,
           margin: '0 0 var(--space-5)',
-          color: 'var(--color-text-primary)',
         }}>
-          {t('landing.headline')}
+          {accentedHeadline(t('landing.headline'))}
         </h1>
 
         <p className="fade-in d2" style={{
+          position: 'relative', zIndex: 1,
           fontSize: 19,
-          lineHeight: 'var(--line-height-body)',
-          color: 'var(--color-text-muted)',
+          lineHeight: 'var(--leading-normal)',
+          color: 'var(--color-text-soft)',
           maxWidth: 580, margin: '0 auto var(--space-8)',
         }}>
           {t('landing.subheading')}
         </p>
 
         <div className="landing-cta-row fade-in d3" style={{
+          position: 'relative', zIndex: 1,
           display: 'flex', gap: 'var(--space-3)',
           justifyContent: 'center', flexWrap: 'wrap',
         }}>
           <button
+            className="btn btn-primary"
             onClick={() => navigate('/register')}
-            style={{ ...primaryBtn, padding: '14px 30px', fontSize: 16 }}
           >{t('landing.ctaPrimary')}</button>
           <button
+            className="btn btn-secondary"
             onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
-            style={{ ...ghostBtn, padding: '14px 30px', fontSize: 16 }}
           >{t('landing.ctaSecondary')}</button>
         </div>
       </section>
@@ -135,23 +119,22 @@ export default function LandingPage() {
         maxWidth: 680, margin: '0 auto',
         padding: '0 var(--space-8) 80px',
       }}>
-        <div style={{
-          ...card,
-          borderRadius: 'var(--radius-modal)',
-          boxShadow: '0 28px 64px -24px rgba(17,24,39,.22)',
+        <div className="card" style={{
+          borderRadius: 'var(--radius-lg)',
+          boxShadow: 'var(--shadow-pop)',
           padding: 22,
         }}>
           {/* Card header */}
           <div style={{
             display: 'flex', justifyContent: 'space-between', alignItems: 'center',
             marginBottom: 16, paddingBottom: 14,
-            borderBottom: '1px solid var(--color-border-subtle)',
+            borderBottom: '1px solid var(--color-border)',
           }}>
-            <span style={{ fontWeight: 700, fontSize: 'var(--font-size-body-min)' }}>{t('landing.previewTitle')}</span>
-            <span style={{ fontSize: 12, color: 'var(--color-text-faint)', fontWeight: 500 }}>יוני 2026</span>
+            <span style={{ fontWeight: 700, fontSize: 'var(--text-body)' }}>{t('landing.previewTitle')}</span>
+            <span style={{ fontSize: 12, color: 'var(--color-text-muted)', fontWeight: 500 }}>יוני 2026</span>
           </div>
 
-          {/* Demo contacts — language-specific */}
+          {/* Demo contacts */}
           {({
             he: [
               { initial: 'ד', bg: 'var(--avatar-1-bg)', color: 'var(--avatar-1-text)', name: 'דנה לוי',   sub: 'אחות · 19 ביוני',       badge: t('landing.previewToday'), days: null, highlight: true  },
@@ -172,35 +155,36 @@ export default function LandingPage() {
             <div key={name} style={{
               display: 'flex', alignItems: 'center', gap: 12,
               padding: '12px 14px', borderRadius: 'var(--radius-md)',
-              border: highlight ? '1.5px solid var(--color-border-highlight)' : '1px solid var(--color-border-subtle)',
+              border: highlight ? '1.5px solid var(--color-primary)' : '1px solid var(--color-border)',
               background: 'var(--color-surface)',
               marginBottom: 8,
-              boxShadow: highlight ? 'var(--shadow-raised)' : 'none',
+              boxShadow: highlight ? 'var(--shadow-card-hover)' : 'none',
             }}>
               <div style={{
-                width: 40, height: 40, borderRadius: 'var(--radius-full)',
+                width: 40, height: 40, borderRadius: 'var(--radius-pill)',
                 background: bg, color,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontWeight: 700, fontSize: 16, flexShrink: 0,
               }}>{initial}</div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span style={{ fontWeight: 700, fontSize: 'var(--font-size-body-min)' }}>{name}</span>
-                  {badge && (
-                    <span style={{
-                      fontSize: 11, fontWeight: 700,
-                      color: 'var(--color-accent-badge-text)',
-                      background: 'var(--color-accent-badge-bg)',
-                      padding: '2px 8px', borderRadius: 'var(--radius-full)',
-                    }}>{badge}</span>
-                  )}
+                  <span style={{ fontWeight: 700, fontSize: 'var(--text-body)' }}>{name}</span>
+                  {badge && <span className="badge badge-orange">{badge}</span>}
                 </div>
                 <div style={{ fontSize: 12, color: 'var(--color-text-muted)', marginTop: 2 }}>{sub}</div>
               </div>
-              {days && <span style={{ fontSize: 12, color: 'var(--color-text-faint)', fontWeight: 500, whiteSpace: 'nowrap' }}>{days}</span>}
+              {days && <span style={{ fontSize: 12, color: 'var(--color-text-muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>{days}</span>}
               {highlight
-                ? <button style={{ ...primaryBtn, padding: '7px 14px', fontSize: 12, whiteSpace: 'nowrap' }}>{t('landing.previewSend')}</button>
-                : <button style={{ ...ghostBtn, background: 'var(--color-secondary)', color: 'var(--color-secondary-text)', border: 'none', padding: '7px 14px', fontSize: 12, whiteSpace: 'nowrap' }}>{t('landing.previewEdit')}</button>
+                ? <button style={{
+                    background: 'var(--color-primary)', color: 'var(--color-on-primary)',
+                    border: 'none', borderRadius: 'var(--radius-pill)', cursor: 'pointer',
+                    padding: '7px 14px', fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap', minHeight: 44,
+                  }}>{t('landing.previewSend')}</button>
+                : <button style={{
+                    background: 'transparent', color: 'var(--color-text-soft)',
+                    border: '1px solid var(--color-border)', borderRadius: 'var(--radius-pill)', cursor: 'pointer',
+                    padding: '7px 14px', fontSize: 12, whiteSpace: 'nowrap', minHeight: 44,
+                  }}>{t('landing.previewEdit')}</button>
               }
             </div>
           ))}
@@ -209,40 +193,36 @@ export default function LandingPage() {
 
       {/* ── FEATURES ─────────────────────────────────────────── */}
       <section style={{
-        background: 'var(--color-surface-subtle)',
-        borderTop: '1px solid var(--color-border-subtle)',
-        borderBottom: '1px solid var(--color-border-subtle)',
+        background: 'var(--color-surface-alt)',
+        borderTop: '1px solid var(--color-border)',
+        borderBottom: '1px solid var(--color-border)',
         padding: 'var(--space-18) var(--space-8)',
       }}>
         <div style={{ maxWidth: 1040, margin: '0 auto' }}>
           <div className="fade-in" style={{ textAlign: 'center', marginBottom: 44 }}>
-            <h2 style={{
-              fontSize: 'var(--font-size-h2)',
-              fontWeight: 'var(--font-weight-h2)',
-              letterSpacing: 'var(--letter-spacing-h2)',
-              margin: '0 0 var(--space-3)',
-              color: 'var(--color-text-primary)',
-            }}>{t('landing.featuresTitle')}</h2>
-            <p style={{ fontSize: 17, color: 'var(--color-text-muted)', margin: 0 }}>
+            <h2 style={{ margin: '0 0 var(--space-3)', color: 'var(--color-text)' }}>
+              {t('landing.featuresTitle')}
+            </h2>
+            <p style={{ fontSize: 17, color: 'var(--color-text-soft)', margin: 0 }}>
               {t('landing.featuresSub')}
             </p>
           </div>
 
           <div className="features-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 18 }}>
             {[
-              { emoji: '🎂', bg: 'var(--color-secondary)',        title: t('landing.feature1Title'), body: t('landing.feature1Body'), delay: 'd1' },
-              { emoji: '🤖', bg: 'var(--color-accent-badge-bg)', title: t('landing.feature2Title'), body: t('landing.feature2Body'), delay: 'd2' },
-              { emoji: '💬', bg: 'var(--avatar-3-bg)',            title: t('landing.feature3Title'), body: t('landing.feature3Body'), delay: 'd3' },
+              { emoji: '🎂', bg: 'var(--brand-pink-soft)',    title: t('landing.feature1Title'), body: t('landing.feature1Body'), delay: 'd1' },
+              { emoji: '🤖', bg: 'var(--color-surface-alt)',  title: t('landing.feature2Title'), body: t('landing.feature2Body'), delay: 'd2' },
+              { emoji: '💬', bg: 'var(--color-surface-alt)',  title: t('landing.feature3Title'), body: t('landing.feature3Body'), delay: 'd3' },
             ].map(({ emoji, bg, title, body, delay }) => (
-              <div key={title} className={`fade-in ${delay}`} style={{ ...card, padding: 'var(--space-7)' }}>
+              <div key={title} className={`card card-hover fade-in ${delay}`} style={{ padding: 'var(--space-6)' }}>
                 <div style={{
                   width: 52, height: 52, borderRadius: 'var(--radius-md)',
                   background: bg,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: 26, marginBottom: 18,
                 }}>{emoji}</div>
-                <h3 style={{ fontSize: 18, fontWeight: 700, margin: '0 0 var(--space-2)', color: 'var(--color-text-primary)' }}>{title}</h3>
-                <p style={{ fontSize: 'var(--font-size-body-min)', lineHeight: 'var(--line-height-body)', color: 'var(--color-text-muted)', margin: 0 }}>{body}</p>
+                <h3 style={{ margin: '0 0 var(--space-2)', color: 'var(--color-text)' }}>{title}</h3>
+                <p style={{ fontSize: 'var(--text-small)', lineHeight: 'var(--leading-normal)', color: 'var(--color-text-muted)', margin: 0 }}>{body}</p>
               </div>
             ))}
           </div>
@@ -253,14 +233,10 @@ export default function LandingPage() {
       <section id="how-it-works" style={{ padding: 'var(--space-18) var(--space-8)' }}>
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
           <div className="fade-in" style={{ textAlign: 'center', marginBottom: 48 }}>
-            <h2 style={{
-              fontSize: 'var(--font-size-h2)',
-              fontWeight: 'var(--font-weight-h2)',
-              letterSpacing: 'var(--letter-spacing-h2)',
-              margin: '0 0 var(--space-3)',
-              color: 'var(--color-text-primary)',
-            }}>{t('landing.howTitle')}</h2>
-            <p style={{ fontSize: 17, color: 'var(--color-text-muted)', margin: 0 }}>{t('landing.howSub')}</p>
+            <h2 style={{ margin: '0 0 var(--space-3)', color: 'var(--color-text)' }}>
+              {t('landing.howTitle')}
+            </h2>
+            <p style={{ fontSize: 17, color: 'var(--color-text-soft)', margin: 0 }}>{t('landing.howSub')}</p>
           </div>
 
           <div className="how-steps" style={{ display: 'flex', alignItems: 'flex-start', gap: 0, position: 'relative' }}>
@@ -273,18 +249,18 @@ export default function LandingPage() {
                 <div className={`fade-in d${i + 1}`} style={{ flex: 1, textAlign: 'center', padding: '0 var(--space-5)' }}>
                   <div style={{
                     width: 64, height: 64, borderRadius: '50%',
-                    background: 'var(--color-secondary)',
-                    border: '2px solid var(--color-border-highlight)',
+                    background: 'var(--brand-pink-soft)',
+                    border: '2px solid var(--color-primary)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     margin: '0 auto 16px', fontSize: 26,
                   }}>{emoji}</div>
                   <div style={{
                     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                     width: 24, height: 24, borderRadius: '50%',
-                    background: 'var(--color-primary)', color: 'var(--color-surface)',
+                    background: 'var(--color-primary)', color: 'var(--color-on-primary)',
                     fontSize: 12, fontWeight: 700, marginBottom: 12,
                   }}>{step}</div>
-                  <h3 style={{ fontSize: 17, fontWeight: 700, margin: '0 0 var(--space-2)', color: 'var(--color-text-primary)' }}>{title}</h3>
+                  <h3 style={{ margin: '0 0 var(--space-2)', color: 'var(--color-text)' }}>{title}</h3>
                   <p style={{ fontSize: 14, color: 'var(--color-text-muted)', lineHeight: 1.6, margin: 0 }}>{body}</p>
                 </div>
 
@@ -305,18 +281,13 @@ export default function LandingPage() {
         <div className="fade-in" style={{
           maxWidth: 1040, margin: '0 auto',
           background: 'linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%)',
-          borderRadius: 'var(--radius-cta)',
+          borderRadius: 'var(--radius-lg)',
           padding: 'var(--space-14) 40px',
           textAlign: 'center',
-          color: 'var(--color-surface)',
-          boxShadow: '0 24px 60px -20px rgba(99,102,241,.55)',
+          color: 'var(--color-on-primary)',
+          boxShadow: 'var(--shadow-pop)',
         }}>
-          <h2 style={{
-            fontSize: 'var(--font-size-h2)',
-            fontWeight: 'var(--font-weight-h2)',
-            margin: '0 0 12px',
-            letterSpacing: 'var(--letter-spacing-h2)',
-          }}>{t('landing.ctaBandTitle')}</h2>
+          <h2 style={{ margin: '0 0 12px' }}>{t('landing.ctaBandTitle')}</h2>
           <p style={{ fontSize: 17, opacity: 0.88, margin: '0 0 var(--space-7)' }}>
             {t('landing.ctaBandSub')}
           </p>
@@ -324,12 +295,13 @@ export default function LandingPage() {
             onClick={() => navigate('/register')}
             style={{
               padding: '15px 34px',
-              borderRadius: 'var(--radius-sm)',
-              background: 'var(--color-surface)',
+              borderRadius: 'var(--radius-pill)',
+              background: 'var(--color-on-primary)',
               color: 'var(--color-primary)',
               fontWeight: 700, fontSize: 16,
               border: 'none', cursor: 'pointer',
-              boxShadow: '0 4px 16px rgba(0,0,0,.18)',
+              boxShadow: 'var(--shadow-card-hover)',
+              minHeight: 44,
             }}
           >{t('landing.ctaBandBtn')}</button>
         </div>

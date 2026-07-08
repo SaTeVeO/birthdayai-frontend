@@ -1,26 +1,28 @@
-/* BirthdayAI — Design Tokens */
+/* BirthdayAI — Design Tokens (ישן)
+   ⚠️  משתנים שמסומנים DEPRECATED מוחלפים ע"י tokens.css (נטען אחרון → ניצח).
+   אל תמחק — שמור עד שכל הקומפוננטות עברו מיגרציה מלאה. */
 
 :root {
   /* ── Colors ─────────────────────────────────────────────── */
-  --color-primary:            #6366F1;
-  --color-primary-hover:      #4F46E5;
+  --color-primary:            #6366F1; /* DEPRECATED — tokens.css: #FF3D7F */
+  --color-primary-hover:      #4F46E5; /* DEPRECATED — tokens.css: #D6215F */
   --color-secondary:          #EEF2FF;
   --color-secondary-text:     #4F46E5;
 
-  --color-accent:             #F59E0B;
+  --color-accent:             #F59E0B; /* DEPRECATED — tokens.css: #FFB020 */
   --color-accent-badge-bg:    #FEF3C7;
   --color-accent-badge-text:  #B45309;
 
-  --color-bg:                 #F3F4F6;
+  --color-bg:                 #F3F4F6; /* DEPRECATED — tokens.css: #FFF6EA */
   --color-surface:            #FFFFFF;
   --color-surface-subtle:     #F9FAFB;
 
   --color-text-primary:       #111827;
-  --color-text-muted:         #6B7280;
+  --color-text-muted:         #6B7280; /* DEPRECATED — tokens.css: #A8879A */
   --color-text-faint:         #9CA3AF;
   --color-text-body:          #374151;
 
-  --color-border:             #E5E7EB;
+  --color-border:             #E5E7EB; /* DEPRECATED — tokens.css: #F0DCCB */
   --color-border-subtle:      #EEF0F3;
   --color-border-highlight:   #C7D2FE;
   --color-border-dashed:      #D1D5DB;
@@ -31,7 +33,7 @@
   --color-error-bg:           #FEF2F2;
   --color-error-text:         #B91C1C;
 
-  --color-success:            #10B981;
+  --color-success:            #10B981; /* DEPRECATED — tokens.css: #1D9E75 */
   --color-success-bg:         #ECFDF5;
   --color-success-text:       #065F46;
 
@@ -113,7 +115,8 @@
 }
 
 /* ── Dark mode ───────────────────────────────────────────────── */
-html.dark {
+/* DEPRECATED: הוחלף ע"י .dark ב-tokens.css (specificity שווה → tokens ניצח כי נטען אחרון) */
+.dark {
   --color-bg:                 #111827;
   --color-surface:            #1F2937;
   --color-surface-subtle:     #111827;
